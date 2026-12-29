@@ -340,6 +340,40 @@ If you intend to _share_ projects between  **Stable** and **Insider** installati
     "projectManager.tags.collapseItems": "startExpanded"
 ```
 
+* Groups the auto-detected projects in the tree view (`"none"` by default)
+
+  * `none`: Shows the detected projects as a flat list
+  * `folders`: Groups the detected projects by their folder hierarchy
+  * `tags`: Groups the detected projects by their tags, like the **Favorites** view
+
+```json
+    "projectManager.git.groupBy": "folders"
+    "projectManager.vscode.groupBy": "tags"
+```
+
+The setting is available for every auto-detected view: `git`, `hg`, `svn`, `vscode` and `any`.
+
+### Tags for Auto-Detected Projects
+
+Auto-detected projects can carry tags too. They are stored **with the project**, not in a central file:
+
+* `.code-workspace` files: a top-level `"tags"` array inside the workspace file (VS Code ignores the unknown key)
+
+```json
+    {
+        "folders": [ ... ],
+        "tags": [ "docs", "work" ]
+    }
+```
+
+* Project folders: the `projectManager.projectTags` array inside `.vscode/settings.json`
+
+```json
+    "projectManager.projectTags": [ "docs", "work" ]
+```
+
+Use the `Edit Tags` context menu on any detected project to pick them, or set `projectManager.<kind>.groupBy` to `"tags"` to display the detected projects grouped under collapsible tag nodes.
+
 * Show the current Git branch name for projects (`"never"` by default)
 
 ```json

@@ -192,6 +192,11 @@ export async function activate(context: vscode.ExtensionContext) {
             providerManager.refreshTreeViews();
         }
 
+        const groupByKinds = [ "git", "hg", "svn", "vscode", "any" ];
+        if (groupByKinds.some(kind => cfg.affectsConfiguration(`projectManager.${kind}.groupBy`))) {
+            providerManager.refreshTreeViews();
+        }
+
         if (cfg.affectsConfiguration("projectManager.sortList")) {
             updateSortByContext();
             providerManager.storageProvider.refresh();
@@ -561,10 +566,17 @@ export async function activate(context: vscode.ExtensionContext) {
 
     async function editTags(node: ProjectNode) {
 
-        const project = projectStorage.existsWithRootPath(node.command.arguments[0]);
-        if (!project) {
+        const rootPath = node.command.arguments[0];
+        const project = projectStorage.existsWithRootPath(rootPath);
+        if (project) {
+            await editStorageProjectTags(project);
             return;
         }
+
+        await editDetectedProjectTags(rootPath);
+    }
+
+    async function editStorageProjectTags(project: Project) {
 
         const picked = await pickTags(projectStorage, project.tags, {
             useDefaultTags: true,
@@ -575,6 +587,36 @@ export async function activate(context: vscode.ExtensionContext) {
             projectStorage.editTags(project.name, picked);
             projectStorage.save();
             vscode.window.showInformationMessage(l10n.t("Project updated!"));
+        }
+    }
+
+    async function editDetectedProjectTags(rootPath: string) {
+
+        const detectedLocators = [ locators.vscLocator, locators.gitLocator, locators.mercurialLocator,
+            locators.svnLocator, locators.anyLocator ];
+
+        for (const locator of detectedLocators) {
+            const project = locator.existsWithRootPath(rootPath);
+            if (!project) {
+                continue;
+            }
+
+            const picked = await pickTags(projectStorage, project.tags, {
+                useDefaultTags: true,
+                useNoTagsDefined: false
+            });
+
+            if (!picked) {
+                return;
+            }
+
+            if (locator.setProjectTags(rootPath, picked)) {
+                providerManager.refreshTreeViews();
+                vscode.window.showInformationMessage(l10n.t("Project updated!"));
+            } else {
+                vscode.window.showErrorMessage(l10n.t("Could not update the project tags!"));
+            }
+            return;
         }
     }
 

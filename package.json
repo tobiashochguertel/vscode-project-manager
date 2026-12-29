@@ -651,6 +651,11 @@
 					"command": "projectManager.addToFavorites",
 					"when": "view =~ /projectsExplorer(VSCode|Git|SVN|Any|Mercurial)/ && viewItem == ProjectNodeKind",
 					"group": "workspace"
+				},
+				{
+					"command": "_projectManager.editTags",
+					"when": "view =~ /projectsExplorer(VSCode|Git|SVN|Any|Mercurial)/ && viewItem == ProjectNodeKind",
+					"group": "2_modification@1"
 				}
 			],
 			"extension/context": [
@@ -894,6 +899,16 @@
 						"type": "integer",
 						"default": 4,
 						"description": "%projectManager.configuration.git.maxDepthRecursion.description%"
+					},
+					"projectManager.git.groupBy": {
+						"type": "string",
+						"enum": [
+							"none",
+							"folders",
+							"tags"
+						],
+						"default": "none",
+						"description": "%projectManager.configuration.git.groupBy.description%"
 					}
 				}
 			},
@@ -927,6 +942,16 @@
 						"type": "integer",
 						"default": 4,
 						"description": "%projectManager.configuration.hg.maxDepthRecursion.description%"
+					},
+					"projectManager.hg.groupBy": {
+						"type": "string",
+						"enum": [
+							"none",
+							"folders",
+							"tags"
+						],
+						"default": "none",
+						"description": "%projectManager.configuration.hg.groupBy.description%"
 					}
 				}
 			},
@@ -959,6 +984,16 @@
 						"type": "integer",
 						"default": 4,
 						"description": "%projectManager.configuration.svn.maxDepthRecursion.description%"
+					},
+					"projectManager.svn.groupBy": {
+						"type": "string",
+						"enum": [
+							"none",
+							"folders",
+							"tags"
+						],
+						"default": "none",
+						"description": "%projectManager.configuration.svn.groupBy.description%"
 					}
 				}
 			},
@@ -991,6 +1026,16 @@
 						"type": "integer",
 						"default": 4,
 						"description": "%projectManager.configuration.vscode.maxDepthRecursion.description%"
+					},
+					"projectManager.vscode.groupBy": {
+						"type": "string",
+						"enum": [
+							"none",
+							"folders",
+							"tags"
+						],
+						"default": "none",
+						"description": "%projectManager.configuration.vscode.groupBy.description%"
 					}
 				}
 			},
@@ -1028,6 +1073,16 @@
 						"type": "integer",
 						"default": 4,
 						"description": "%projectManager.configuration.any.maxDepthRecursion.description%"
+					},
+					"projectManager.any.groupBy": {
+						"type": "string",
+						"enum": [
+							"none",
+							"folders",
+							"tags"
+						],
+						"default": "none",
+						"description": "%projectManager.configuration.any.groupBy.description%"
 					}
 				}
 			}
@@ -1161,6 +1216,7 @@
 	},
 	"dependencies": {
 		"glob": "^14.0.7",
+		"jsonc-parser": "^3.3.1",
 		"minimatch": "^11.0.10",
 		"vscode-ext-codicons": "^1.4.0",
 		"vscode-ext-help-and-feedback-view": "^1.0.1",

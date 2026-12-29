@@ -50,6 +50,32 @@ suite("VSCodeRepositoryDetector", () => {
         assert.strictEqual(folderProject.icon, "$(file-code)");
     });
 
+    test("getProjectInfo reads tags from .code-workspace file", () => {
+        const workspaceDir = fs.mkdtempSync(path.join(os.tmpdir(), "vscode-repo-detector-test-tags-"));
+
+        try {
+            const workspaceFile = path.join(workspaceDir, "project.code-workspace");
+            fs.writeFileSync(workspaceFile, `{
+                "folders": [{ "path": "." }],
+                "tags": ["docs", "dev"]
+            }`);
+
+            assert.deepStrictEqual(detector.getProjectInfo(workspaceFile).tags, [ "docs", "dev" ]);
+        } finally {
+            fs.rmSync(workspaceDir, { recursive: true, force: true });
+        }
+    });
+
+    test("getProjectInfo returns empty tags for folders without .vscode/settings.json", () => {
+        const projectDir = fs.mkdtempSync(path.join(os.tmpdir(), "vscode-repo-detector-test-notags-"));
+
+        try {
+            assert.deepStrictEqual(detector.getProjectInfo(projectDir).tags, []);
+        } finally {
+            fs.rmSync(projectDir, { recursive: true, force: true });
+        }
+    });
+
     test("getSupportedFileExtensions returns .code-workspace", () => {
         const extensions = detector.getSupportedFileExtensions();
         assert.strictEqual(extensions.length, 1);

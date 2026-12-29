@@ -8,6 +8,7 @@ import * as path from "path";
 import { RepositoryDetector } from "./repositoryDetector";
 import { AutodetectedProjectInfo } from "./autodetectedProjectInfo";
 import { codicons } from "vscode-ext-codicons";
+import { readProjectTags } from "../utils/projectTags";
 
 
 export class VSCodeRepositoryDetector implements RepositoryDetector {
@@ -29,7 +30,8 @@ export class VSCodeRepositoryDetector implements RepositoryDetector {
         return {
             name: isWorkspace ? path.basename(projectPath, ".code-workspace") : path.basename(projectPath),
             fullPath: projectPath,
-            icon: isWorkspace ? codicons.root_folder : codicons.file_code
+            icon: isWorkspace ? codicons.root_folder : codicons.file_code,
+            tags: readProjectTags(projectPath)
         };
     }
 }

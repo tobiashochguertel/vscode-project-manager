@@ -22,11 +22,11 @@ export class Providers {
     public anyProvider: AutodetectProvider;
 
     private storageTreeView: vscode.TreeView<ProjectNode | TagNode>;
-    private vscodeTreeView: vscode.TreeView<ProjectNode>;
-    private gitTreeView: vscode.TreeView<ProjectNode>;
-    private mercurialTreeView: vscode.TreeView<ProjectNode>;
-    private svnTreeView: vscode.TreeView<ProjectNode>;
-    private anyTreeView: vscode.TreeView<ProjectNode>;
+    private vscodeTreeView: vscode.TreeView<ProjectNode | TagNode>;
+    private gitTreeView: vscode.TreeView<ProjectNode | TagNode>;
+    private mercurialTreeView: vscode.TreeView<ProjectNode | TagNode>;
+    private svnTreeView: vscode.TreeView<ProjectNode | TagNode>;
+    private anyTreeView: vscode.TreeView<ProjectNode | TagNode>;
 
     private locators: Locators;
     private projectStorage: ProjectStorage;
