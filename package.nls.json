@@ -130,5 +130,10 @@
     "projectManager.commands.filterSVNProjects.title": "Filter SVN Projects",
     "projectManager.commands.clearSVNProjectsFilter.title": "Clear SVN Projects Filter",
     "projectManager.commands.filterAnyProjects.title": "Filter Any Projects",
-    "projectManager.commands.clearAnyProjectsFilter.title": "Clear Any Projects Filter"
+    "projectManager.commands.clearAnyProjectsFilter.title": "Clear Any Projects Filter",
+    "projectManager.commands.findVSCodeProjects.title": "Find in VSCode Projects",
+    "projectManager.commands.findGitProjects.title": "Find in Git Projects",
+    "projectManager.commands.findMercurialProjects.title": "Find in Mercurial Projects",
+    "projectManager.commands.findSVNProjects.title": "Find in SVN Projects",
+    "projectManager.commands.findAnyProjects.title": "Find in Any Projects"
 }
