@@ -890,6 +890,11 @@
 						},
 						"markdownDescription": "%projectManager.configuration.git.ignoredFolders.description%"
 					},
+					"projectManager.git.excludeBaseFoldersFromResults": {
+						"type": "boolean",
+						"default": false,
+						"description": "%projectManager.configuration.git.excludeBaseFoldersFromResults.description%"
+					},
 					"projectManager.git.maxDepthRecursion": {
 						"type": "integer",
 						"default": 4,
@@ -923,6 +928,11 @@
 						},
 						"markdownDescription": "%projectManager.configuration.hg.ignoredFolders.description%"
 					},
+					"projectManager.hg.excludeBaseFoldersFromResults": {
+						"type": "boolean",
+						"default": false,
+						"description": "%projectManager.configuration.hg.excludeBaseFoldersFromResults.description%"
+					},
 					"projectManager.hg.maxDepthRecursion": {
 						"type": "integer",
 						"default": 4,
@@ -955,6 +965,11 @@
 						},
 						"markdownDescription": "%projectManager.configuration.svn.ignoredFolders.description%"
 					},
+					"projectManager.svn.excludeBaseFoldersFromResults": {
+						"type": "boolean",
+						"default": false,
+						"description": "%projectManager.configuration.svn.excludeBaseFoldersFromResults.description%"
+					},
 					"projectManager.svn.maxDepthRecursion": {
 						"type": "integer",
 						"default": 4,
@@ -986,6 +1001,11 @@
 							"type": "string"
 						},
 						"markdownDescription": "%projectManager.configuration.vscode.ignoredFolders.description%"
+					},
+					"projectManager.vscode.excludeBaseFoldersFromResults": {
+						"type": "boolean",
+						"default": false,
+						"description": "%projectManager.configuration.vscode.excludeBaseFoldersFromResults.description%"
 					},
 					"projectManager.vscode.maxDepthRecursion": {
 						"type": "integer",
