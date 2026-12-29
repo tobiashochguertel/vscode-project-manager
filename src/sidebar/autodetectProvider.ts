@@ -13,6 +13,7 @@ import { getGitBranch } from "../utils/git";
 import { buildFolderTree, FolderTreeNode } from "../utils/folderTree";
 import { NO_TAGS_DEFINED } from "./constants";
 import { StorageProvider } from "./storageProvider";
+import { matchesProjectFilter } from "../utils/projectFilter";
 
 interface DetectedProjectDetail {
     name: string;
@@ -27,6 +28,7 @@ export class AutodetectProvider implements vscode.TreeDataProvider<ProjectNode |
     public readonly onDidChangeTreeData: vscode.Event<ProjectNode | TagNode | FolderNode | void>;
 
     private projectSource: CustomProjectLocator;
+    private filterText: string = "";
     private internalOnDidChangeTreeData: vscode.EventEmitter<ProjectNode | TagNode | FolderNode | void> = new vscode.EventEmitter<ProjectNode | TagNode | FolderNode | void>();
 
     constructor(projectSource: CustomProjectLocator) {
@@ -36,6 +38,15 @@ export class AutodetectProvider implements vscode.TreeDataProvider<ProjectNode |
 
     public refresh(): void {
         this.internalOnDidChangeTreeData.fire();
+    }
+
+    public getFilter(): string {
+        return this.filterText;
+    }
+
+    public setFilter(filter: string): void {
+        this.filterText = filter;
+        this.refresh();
     }
 
     public getTreeItem(element: ProjectNode | TagNode | FolderNode): vscode.TreeItem {
@@ -71,7 +82,9 @@ export class AutodetectProvider implements vscode.TreeDataProvider<ProjectNode |
             }
 
             if (groupBy === "folders") {
-                const tree = buildFolderTree(this.projectSource.getProjectList(), this.projectSource.getBaseFolders());
+                const tree = buildFolderTree(
+                    this.projectSource.getProjectList().filter(project => matchesProjectFilter(project, this.filterText)),
+                    this.projectSource.getBaseFolders());
                 resolve([
                     ...tree.folders.map(folder => new FolderNode(folder, vscode.TreeItemCollapsibleState.Collapsed)),
                     ...this.buildProjectNodes(this.getSortedProjectList(tree.projects))
@@ -133,7 +146,9 @@ export class AutodetectProvider implements vscode.TreeDataProvider<ProjectNode |
 
     private getSortedProjectList(projects?: AutodetectedProjectInfo[]): DetectedProjectDetail[] {
 
-        const projectList = (projects ?? this.projectSource.getProjectList()).map(project => <DetectedProjectDetail>{
+        const projectList = (projects ?? this.projectSource.getProjectList())
+            .filter(project => matchesProjectFilter(project, this.filterText))
+            .map(project => <DetectedProjectDetail>{
             name: project.name,
             path: project.fullPath,
             icon: project.icon,
@@ -194,6 +209,7 @@ export class AutodetectProvider implements vscode.TreeDataProvider<ProjectNode |
         }
 
         return nodes;
+
     }
 
     public async showTreeView(): Promise<void> {

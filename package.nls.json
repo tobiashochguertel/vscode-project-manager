@@ -129,5 +129,15 @@
     "projectManager.configuration.git.excludeBaseFoldersFromResults.description": "Exclude the base folders themselves from the auto-detected projects list",
     "projectManager.configuration.hg.excludeBaseFoldersFromResults.description": "Exclude the base folders themselves from the auto-detected projects list",
     "projectManager.configuration.svn.excludeBaseFoldersFromResults.description": "Exclude the base folders themselves from the auto-detected projects list",
-    "projectManager.configuration.vscode.excludeBaseFoldersFromResults.description": "Exclude the base folders themselves from the auto-detected projects list"
+    "projectManager.configuration.vscode.excludeBaseFoldersFromResults.description": "Exclude the base folders themselves from the auto-detected projects list",
+    "projectManager.commands.filterVSCodeProjects.title": "Filter VSCode Projects",
+    "projectManager.commands.clearVSCodeProjectsFilter.title": "Clear VSCode Projects Filter",
+    "projectManager.commands.filterGitProjects.title": "Filter Git Projects",
+    "projectManager.commands.clearGitProjectsFilter.title": "Clear Git Projects Filter",
+    "projectManager.commands.filterMercurialProjects.title": "Filter Mercurial Projects",
+    "projectManager.commands.clearMercurialProjectsFilter.title": "Clear Mercurial Projects Filter",
+    "projectManager.commands.filterSVNProjects.title": "Filter SVN Projects",
+    "projectManager.commands.clearSVNProjectsFilter.title": "Clear SVN Projects Filter",
+    "projectManager.commands.filterAnyProjects.title": "Filter Any Projects",
+    "projectManager.commands.clearAnyProjectsFilter.title": "Clear Any Projects Filter"
 }

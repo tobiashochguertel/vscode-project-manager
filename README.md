@@ -412,6 +412,10 @@ You can define your custom tags (via `projectManager.tags` setting), define mult
 
 ![Side Bar](docs/images/vscode-project-manager-side-bar-tags.gif)
 
+### Filter the detected projects
+
+Each detected projects view (**VSCode**, **Git**, **Mercurial**, **SVN** and **Any**) has a **Filter** button in the view title. It filters the projects by name or path (case insensitive). While a filter is active, the button turns into a **Clear Filter** action, and submitting an empty filter text also clears it.
+
 ## Extension API
 
 If you are an extension developer and would like to interact with the **Project Manager** extension, you can use its public API. 
