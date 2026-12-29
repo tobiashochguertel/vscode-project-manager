@@ -332,6 +332,56 @@
 			{
 				"command": "_projectManager.openSideBar",
 				"title": "%projectManager.commands.openSideBar.title%"
+			},
+			{
+				"command": "projectManager.filterVSCodeProjects",
+				"title": "%projectManager.commands.filterVSCodeProjects.title%",
+				"icon": "$(filter)"
+			},
+			{
+				"command": "projectManager.clearVSCodeProjectsFilter",
+				"title": "%projectManager.commands.clearVSCodeProjectsFilter.title%",
+				"icon": "$(filter-filled)"
+			},
+			{
+				"command": "projectManager.filterGitProjects",
+				"title": "%projectManager.commands.filterGitProjects.title%",
+				"icon": "$(filter)"
+			},
+			{
+				"command": "projectManager.clearGitProjectsFilter",
+				"title": "%projectManager.commands.clearGitProjectsFilter.title%",
+				"icon": "$(filter-filled)"
+			},
+			{
+				"command": "projectManager.filterMercurialProjects",
+				"title": "%projectManager.commands.filterMercurialProjects.title%",
+				"icon": "$(filter)"
+			},
+			{
+				"command": "projectManager.clearMercurialProjectsFilter",
+				"title": "%projectManager.commands.clearMercurialProjectsFilter.title%",
+				"icon": "$(filter-filled)"
+			},
+			{
+				"command": "projectManager.filterSVNProjects",
+				"title": "%projectManager.commands.filterSVNProjects.title%",
+				"icon": "$(filter)"
+			},
+			{
+				"command": "projectManager.clearSVNProjectsFilter",
+				"title": "%projectManager.commands.clearSVNProjectsFilter.title%",
+				"icon": "$(filter-filled)"
+			},
+			{
+				"command": "projectManager.filterAnyProjects",
+				"title": "%projectManager.commands.filterAnyProjects.title%",
+				"icon": "$(filter)"
+			},
+			{
+				"command": "projectManager.clearAnyProjectsFilter",
+				"title": "%projectManager.commands.clearAnyProjectsFilter.title%",
+				"icon": "$(filter-filled)"
 			}
 		],
 		"menus": {
@@ -589,6 +639,56 @@
 					"command": "projectManager.openSettings#sideBarMercurial",
 					"when": "view == projectsExplorerMercurial",
 					"group": "2_projectManager"
+				},
+				{
+					"command": "projectManager.filterVSCodeProjects",
+					"when": "view == projectsExplorerVSCode && !projectManager.filteredVSCode",
+					"group": "navigation@9"
+				},
+				{
+					"command": "projectManager.clearVSCodeProjectsFilter",
+					"when": "view == projectsExplorerVSCode && projectManager.filteredVSCode",
+					"group": "navigation@9"
+				},
+				{
+					"command": "projectManager.filterGitProjects",
+					"when": "view == projectsExplorerGit && !projectManager.filteredGit",
+					"group": "navigation@9"
+				},
+				{
+					"command": "projectManager.clearGitProjectsFilter",
+					"when": "view == projectsExplorerGit && projectManager.filteredGit",
+					"group": "navigation@9"
+				},
+				{
+					"command": "projectManager.filterMercurialProjects",
+					"when": "view == projectsExplorerMercurial && !projectManager.filteredMercurial",
+					"group": "navigation@9"
+				},
+				{
+					"command": "projectManager.clearMercurialProjectsFilter",
+					"when": "view == projectsExplorerMercurial && projectManager.filteredMercurial",
+					"group": "navigation@9"
+				},
+				{
+					"command": "projectManager.filterSVNProjects",
+					"when": "view == projectsExplorerSVN && !projectManager.filteredSVN",
+					"group": "navigation@9"
+				},
+				{
+					"command": "projectManager.clearSVNProjectsFilter",
+					"when": "view == projectsExplorerSVN && projectManager.filteredSVN",
+					"group": "navigation@9"
+				},
+				{
+					"command": "projectManager.filterAnyProjects",
+					"when": "view == projectsExplorerAny && !projectManager.filteredAny",
+					"group": "navigation@9"
+				},
+				{
+					"command": "projectManager.clearAnyProjectsFilter",
+					"when": "view == projectsExplorerAny && projectManager.filteredAny",
+					"group": "navigation@9"
 				}
 			],
 			"view/item/context": [

@@ -9,12 +9,14 @@ import { ProjectNode } from "./nodes";
 import { Container } from "../core/container";
 import { addParentFolderToDuplicates } from "../utils/path";
 import { getGitBranch } from "../utils/git";
+import { matchesProjectFilter } from "../utils/projectFilter";
 
 export class AutodetectProvider implements vscode.TreeDataProvider<ProjectNode> {
 
     public readonly onDidChangeTreeData: vscode.Event<ProjectNode | void>;
 
     private projectSource: CustomProjectLocator;
+    private filterText: string = "";
     private internalOnDidChangeTreeData: vscode.EventEmitter<ProjectNode | void> = new vscode.EventEmitter<ProjectNode | void>();
 
     constructor(projectSource: CustomProjectLocator) {
@@ -24,6 +26,15 @@ export class AutodetectProvider implements vscode.TreeDataProvider<ProjectNode> 
 
     public refresh(): void {
         this.internalOnDidChangeTreeData.fire();
+    }
+
+    public getFilter(): string {
+        return this.filterText;
+    }
+
+    public setFilter(filter: string): void {
+        this.filterText = filter;
+        this.refresh();
     }
 
     public getTreeItem(element: ProjectNode): vscode.TreeItem {
@@ -57,7 +68,8 @@ export class AutodetectProvider implements vscode.TreeDataProvider<ProjectNode> 
                 // Locators (VSCode/Git/Mercurial/SVN)
                 // this.projectSource.initializeCfg(this.projectSource.kind);
 
-                const projectList = this.projectSource.getProjectList();
+                const projectList = this.projectSource.getProjectList()
+                    .filter(project => matchesProjectFilter(project, this.filterText));
                 if (projectList.length > 0) {
                     projectList.sort((n1, n2) => {
                         if (n1.name.toLowerCase() > n2.name.toLowerCase()) {

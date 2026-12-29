@@ -34,6 +34,38 @@ export class Locators implements Disposable {
         commands.registerCommand("projectManager.refreshMercurialProjects", () => this.refreshProjectsByType("Mercurial", this.mercurialLocator, this.providerManager.mercurialProvider, true, true));
         commands.registerCommand("projectManager.refreshSVNProjects", () => this.refreshProjectsByType("SVN", this.svnLocator, this.providerManager.svnProvider, true, true));
         commands.registerCommand("projectManager.refreshAnyProjects", () => this.refreshProjectsByType("Any", this.anyLocator, this.providerManager.anyProvider, true, true));
+
+        commands.registerCommand("projectManager.filterVSCodeProjects", () => this.filterProjectsByType("VSCode", this.providerManager.vscodeProvider));
+        commands.registerCommand("projectManager.filterGitProjects", () => this.filterProjectsByType("Git", this.providerManager.gitProvider));
+        commands.registerCommand("projectManager.filterMercurialProjects", () => this.filterProjectsByType("Mercurial", this.providerManager.mercurialProvider));
+        commands.registerCommand("projectManager.filterSVNProjects", () => this.filterProjectsByType("SVN", this.providerManager.svnProvider));
+        commands.registerCommand("projectManager.filterAnyProjects", () => this.filterProjectsByType("Any", this.providerManager.anyProvider));
+        commands.registerCommand("projectManager.clearVSCodeProjectsFilter", () => this.clearProjectsFilter("VSCode", this.providerManager.vscodeProvider));
+        commands.registerCommand("projectManager.clearGitProjectsFilter", () => this.clearProjectsFilter("Git", this.providerManager.gitProvider));
+        commands.registerCommand("projectManager.clearMercurialProjectsFilter", () => this.clearProjectsFilter("Mercurial", this.providerManager.mercurialProvider));
+        commands.registerCommand("projectManager.clearSVNProjectsFilter", () => this.clearProjectsFilter("SVN", this.providerManager.svnProvider));
+        commands.registerCommand("projectManager.clearAnyProjectsFilter", () => this.clearProjectsFilter("Any", this.providerManager.anyProvider));
+    }
+
+    private async filterProjectsByType(projectType: string, projectProvider: AutodetectProvider) {
+
+        const filter = await window.showInputBox({
+            prompt: l10n.t("Filter {0} projects by name or path", projectType),
+            value: projectProvider.getFilter(),
+            placeHolder: l10n.t("Leave empty to clear the filter")
+        });
+
+        if (filter === undefined) {
+            return;
+        }
+
+        projectProvider.setFilter(filter);
+        commands.executeCommand("setContext", "projectManager.filtered" + projectType, filter !== "");
+    }
+
+    private clearProjectsFilter(projectType: string, projectProvider: AutodetectProvider) {
+        projectProvider.setFilter("");
+        commands.executeCommand("setContext", "projectManager.filtered" + projectType, false);
     }
 
     public dispose() {
