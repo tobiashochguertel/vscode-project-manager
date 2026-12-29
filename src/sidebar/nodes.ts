@@ -21,7 +21,8 @@ export class ProjectNode extends TreeItem {
         public readonly collapsibleState: TreeItemCollapsibleState,
         public readonly icon: string | undefined,
         public readonly preview: ProjectPreview,
-        public readonly command?: Command
+        public readonly command?: Command,
+        public readonly tags: string[] = []
     ) {
         super(label, collapsibleState);
 
@@ -38,9 +39,10 @@ export class ProjectNode extends TreeItem {
         });
 
         const tooltipIcon = getIconDetailsFromProjectPath(preview.path);
+        const tooltipTags = tags.length > 0 ? `\n\nTags: ${tags.join(", ")}` : "";
         this.tooltip = new MarkdownString(
-            `${label}\n\n_${preview.path}_\n\n${tooltipIcon.icon} ${tooltipIcon.title}`, true);
-        this.description = preview.detail;
+            `${label}\n\n_${preview.path}_\n\n${tooltipIcon.icon} ${tooltipIcon.title}${tooltipTags}`, true);
+        this.description = [ preview.detail, tags.join(", ") ].filter(Boolean).join(" | ");
     }
 
     private getIconPath(icon: string, projectPath: string): string | IconPath {

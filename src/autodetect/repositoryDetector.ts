@@ -6,6 +6,7 @@
 import * as fs from "fs";
 import * as path from "path";
 import { AutodetectedProjectInfo } from "./autodetectedProjectInfo";
+import { readProjectTags } from "../utils/projectTags";
 
 export interface RepositoryDetector {
 
@@ -36,7 +37,8 @@ export abstract class CustomRepositoryDetector implements RepositoryDetector {
         return {
             name: path.basename(projectPath),
             fullPath: projectPath, 
-            icon: this.getIcon()
+            icon: this.getIcon(),
+            tags: readProjectTags(projectPath)
         };
     }
 }

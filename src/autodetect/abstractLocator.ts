@@ -13,6 +13,7 @@ import { minimatch } from "minimatch";
 import { l10n, workspace } from "vscode";
 import { RepositoryDetector } from "./repositoryDetector";
 import { AutodetectedProjectInfo } from "./autodetectedProjectInfo";
+import { writeProjectTags } from "../utils/projectTags";
 
 const CACHE_FILE = "projects_cache_";
 
@@ -94,7 +95,7 @@ export class CustomProjectLocator {
     }
 
     private cachedFileIsValid(projectList: AutodetectedProjectList): boolean {
-        if (projectList.length > 0 && !("icon" in projectList[0])) {
+        if (projectList.length > 0 && (!("icon" in projectList[0]) || !("tags" in projectList[0]))) {
             return false;
         }
 
@@ -264,13 +265,33 @@ export class CustomProjectLocator {
                 return {
                     rootPath: element.fullPath,
                     name: element.name,
-                    tags: [],
+                    tags: element.tags ?? [],
                     paths: [],
                     enabled: true,
                     profile: ""
                 };
             }
         }
+    }
+
+    public setProjectTags(rootPath: string, tags: string[]): boolean {
+
+        for (const element of this.projectList) {
+            if (element.fullPath.toLocaleLowerCase() === rootPath.toLocaleLowerCase()) {
+                if (!writeProjectTags(element.fullPath, tags)) {
+                    return false;
+                }
+                element.tags = tags;
+                this.updateCacheFile();
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public getBaseFolders(): string[] {
+        return this.baseFolders.slice();
     }
 
     private getCacheFile() {
