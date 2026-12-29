@@ -273,6 +273,10 @@ export class CustomProjectLocator {
         }
     }
 
+    public getBaseFolders(): string[] {
+        return this.baseFolders.slice();
+    }
+
     private getCacheFile() {
         return PathUtils.getFilePathFromAppData(CACHE_FILE + this.kind + ".json");
     }

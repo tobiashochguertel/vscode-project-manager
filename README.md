@@ -340,6 +340,19 @@ If you intend to _share_ projects between  **Stable** and **Insider** installati
     "projectManager.tags.collapseItems": "startExpanded"
 ```
 
+* Groups the auto-detected projects in the tree view (`"none"` by default)
+
+  * `none`: Shows the detected projects as a flat list
+  * `folders`: Groups the detected projects by their folder hierarchy, mirroring the directory structure below each base folder
+  * `tags`: Groups the detected projects by their tags, like the **Favorites** view
+
+```json
+    "projectManager.git.groupBy": "folders"
+    "projectManager.vscode.groupBy": "folders"
+```
+
+The setting is available for every auto-detected view: `git`, `hg`, `svn`, `vscode` and `any`.
+
 * Show the current Git branch name for projects (`"never"` by default)
 
 ```json

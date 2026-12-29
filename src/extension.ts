@@ -192,6 +192,11 @@ export async function activate(context: vscode.ExtensionContext) {
             providerManager.refreshTreeViews();
         }
 
+        const groupByKinds = [ "git", "hg", "svn", "vscode", "any" ];
+        if (groupByKinds.some(kind => cfg.affectsConfiguration(`projectManager.${kind}.groupBy`))) {
+            providerManager.refreshTreeViews();
+        }
+
         if (cfg.affectsConfiguration("projectManager.sortList")) {
             updateSortByContext();
             providerManager.storageProvider.refresh();

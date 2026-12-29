@@ -6,6 +6,7 @@
 import { Command, IconPath, MarkdownString, ThemeColor, ThemeIcon, TreeItem, TreeItemCollapsibleState, Uri } from "vscode";
 import { ThemeIcons } from "vscode-ext-codicons";
 import { currentIconThemeHasFolderIcon, getProjectIcon, getIconDetailsFromProjectPath } from "../utils/icons";
+import { FolderTreeNode } from "../utils/folderTree";
 import { REMOTE_PREFIX, VIRTUAL_WORKSPACE_PREFIX } from "../utils/remote";
 
 export interface ProjectPreview {
@@ -97,6 +98,23 @@ export class ProjectNode extends TreeItem {
 
 }
 
+
+export class FolderNode extends TreeItem {
+
+    constructor(
+        public readonly item: FolderTreeNode,
+        public readonly collapsibleState: TreeItemCollapsibleState,
+    ) {
+        super(item.name, collapsibleState);
+        this.iconPath = ThemeIcons.folder;
+        this.contextValue = "FolderNodeKind";
+        this.resourceUri = Uri.from({
+            scheme: 'projectManager-view',
+            path: item.fullPath
+        });
+        this.tooltip = item.fullPath;
+    }
+}
 
 export class TagNode extends TreeItem {
 

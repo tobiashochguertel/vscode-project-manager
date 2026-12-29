@@ -894,6 +894,16 @@
 						"type": "integer",
 						"default": 4,
 						"description": "%projectManager.configuration.git.maxDepthRecursion.description%"
+					},
+					"projectManager.git.groupBy": {
+						"type": "string",
+						"enum": [
+							"none",
+							"folders",
+							"tags"
+						],
+						"default": "none",
+						"description": "%projectManager.configuration.git.groupBy.description%"
 					}
 				}
 			},
@@ -927,6 +937,16 @@
 						"type": "integer",
 						"default": 4,
 						"description": "%projectManager.configuration.hg.maxDepthRecursion.description%"
+					},
+					"projectManager.hg.groupBy": {
+						"type": "string",
+						"enum": [
+							"none",
+							"folders",
+							"tags"
+						],
+						"default": "none",
+						"description": "%projectManager.configuration.hg.groupBy.description%"
 					}
 				}
 			},
@@ -959,6 +979,16 @@
 						"type": "integer",
 						"default": 4,
 						"description": "%projectManager.configuration.svn.maxDepthRecursion.description%"
+					},
+					"projectManager.svn.groupBy": {
+						"type": "string",
+						"enum": [
+							"none",
+							"folders",
+							"tags"
+						],
+						"default": "none",
+						"description": "%projectManager.configuration.svn.groupBy.description%"
 					}
 				}
 			},
@@ -991,6 +1021,16 @@
 						"type": "integer",
 						"default": 4,
 						"description": "%projectManager.configuration.vscode.maxDepthRecursion.description%"
+					},
+					"projectManager.vscode.groupBy": {
+						"type": "string",
+						"enum": [
+							"none",
+							"folders",
+							"tags"
+						],
+						"default": "none",
+						"description": "%projectManager.configuration.vscode.groupBy.description%"
 					}
 				}
 			},
@@ -1028,6 +1068,16 @@
 						"type": "integer",
 						"default": 4,
 						"description": "%projectManager.configuration.any.maxDepthRecursion.description%"
+					},
+					"projectManager.any.groupBy": {
+						"type": "string",
+						"enum": [
+							"none",
+							"folders",
+							"tags"
+						],
+						"default": "none",
+						"description": "%projectManager.configuration.any.groupBy.description%"
 					}
 				}
 			}

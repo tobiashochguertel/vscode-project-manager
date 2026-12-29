@@ -5,17 +5,26 @@
 
 import * as vscode from "vscode";
 import { CustomProjectLocator } from "../autodetect/abstractLocator";
-import { ProjectNode } from "./nodes";
+import { AutodetectedProjectInfo } from "../autodetect/autodetectedProjectInfo";
+import { FolderNode, ProjectNode } from "./nodes";
 import { Container } from "../core/container";
 import { addParentFolderToDuplicates } from "../utils/path";
 import { getGitBranch } from "../utils/git";
+import { buildFolderTree, FolderTreeNode } from "../utils/folderTree";
 
-export class AutodetectProvider implements vscode.TreeDataProvider<ProjectNode> {
+interface DetectedProjectDetail {
+    name: string;
+    parent?: string;
+    path: string;
+    icon: string;
+}
 
-    public readonly onDidChangeTreeData: vscode.Event<ProjectNode | void>;
+export class AutodetectProvider implements vscode.TreeDataProvider<ProjectNode | FolderNode> {
+
+    public readonly onDidChangeTreeData: vscode.Event<ProjectNode | FolderNode | void>;
 
     private projectSource: CustomProjectLocator;
-    private internalOnDidChangeTreeData: vscode.EventEmitter<ProjectNode | void> = new vscode.EventEmitter<ProjectNode | void>();
+    private internalOnDidChangeTreeData: vscode.EventEmitter<ProjectNode | FolderNode | void> = new vscode.EventEmitter<ProjectNode | FolderNode | void>();
 
     constructor(projectSource: CustomProjectLocator) {
         this.projectSource = projectSource;
@@ -26,93 +35,117 @@ export class AutodetectProvider implements vscode.TreeDataProvider<ProjectNode> 
         this.internalOnDidChangeTreeData.fire();
     }
 
-    public getTreeItem(element: ProjectNode): vscode.TreeItem {
+    public getTreeItem(element: ProjectNode | FolderNode): vscode.TreeItem {
         return element;
     }
 
-    public getChildren(element?: ProjectNode): Thenable<ProjectNode[]> {
+    public getChildren(element?: ProjectNode | FolderNode): Thenable<(ProjectNode | FolderNode)[]> {
 
-        // loop !!!
         return new Promise(resolve => {
 
+            if (element instanceof FolderNode) {
+                resolve(this.getFolderChildren(element.item));
+                return;
+            }
+
             if (element) {
+                resolve([]);
+                return;
+            }
 
-                const ll: ProjectNode[] = [];
+            // ROOT
+            const groupBy = vscode.workspace.getConfiguration("projectManager").get<string>(`${this.projectSource.kind}.groupBy`, "none");
+            if (groupBy === "folders") {
+                const tree = buildFolderTree(this.projectSource.getProjectList(), this.projectSource.getBaseFolders());
+                resolve([
+                    ...tree.folders.map(folder => new FolderNode(folder, vscode.TreeItemCollapsibleState.Collapsed)),
+                    ...this.buildProjectNodes(this.getSortedProjectList(tree.projects))
+                ]);
+                return;
+            }
 
-                ll.push(new ProjectNode(element.label, vscode.TreeItemCollapsibleState.None, "git", element.preview, {
+            resolve(this.getProjectNodes());
+        });
+    }
+
+    private getFolderChildren(folder: FolderTreeNode): (ProjectNode | FolderNode)[] {
+        return [
+            ...folder.subfolders.map(subfolder => new FolderNode(subfolder, vscode.TreeItemCollapsibleState.Collapsed)),
+            ...this.buildProjectNodes(this.getSortedProjectList(folder.projects))
+        ];
+    }
+
+    private getProjectNodes(): ProjectNode[] {
+        return this.buildProjectNodes(this.getSortedProjectList());
+    }
+
+    private getSortedProjectList(projects?: AutodetectedProjectInfo[]): DetectedProjectDetail[] {
+
+        const projectList = (projects ?? this.projectSource.getProjectList()).map(project => <DetectedProjectDetail>{
+            name: project.name,
+            path: project.fullPath,
+            icon: project.icon
+        });
+
+        projectList.sort((n1, n2) => {
+            if (n1.name.toLowerCase() > n2.name.toLowerCase()) {
+                return 1;
+            }
+            if (n1.name.toLowerCase() < n2.name.toLowerCase()) {
+                return -1;
+            }
+            return 0;
+        });
+
+        const projectsWithParent = addParentFolderToDuplicates(projectList.map(project => <AutodetectedProjectInfo>{
+            name: project.name,
+            fullPath: project.path,
+            icon: project.icon
+        }));
+
+        for (const project of projectList) {
+            const withParent = projectsWithParent.find(item => item.path === project.path);
+            if (withParent) {
+                project.parent = withParent.parent;
+            }
+        }
+
+        return projectList;
+    }
+
+    private buildProjectNodes(projects: DetectedProjectDetail[]): ProjectNode[] {
+
+        const nodes: ProjectNode[] = [];
+        const showGitBranch = vscode.workspace.getConfiguration("projectManager").get<string>("git.showBranchName", "never");
+
+        for (const dirinfo of projects) {
+
+            let detail = dirinfo.parent;
+            if (showGitBranch === "always" || showGitBranch === "onlyInSideBar") {
+                const gitBranch = getGitBranch(dirinfo.path);
+                if (gitBranch) {
+                    detail = detail ? `${detail} | ${gitBranch}` : gitBranch;
+                }
+            }
+
+            nodes.push(new ProjectNode(dirinfo.name, vscode.TreeItemCollapsibleState.None,
+                dirinfo.icon, {
+                    name: dirinfo.name,
+                    detail: detail,
+                    path: dirinfo.path
+                }, {
                     command: "_projectManager.open",
                     title: "",
-                    arguments: [ element.preview.path ],
+                    arguments: [ dirinfo.path, dirinfo.name ],
                 }));
+        }
 
-                resolve(ll);
-
-            } else {
-
-                // ROOT
-
-                // raw list
-                const lll: ProjectNode[] = [];
-
-                // Locators (VSCode/Git/Mercurial/SVN)
-                // this.projectSource.initializeCfg(this.projectSource.kind);
-
-                const projectList = this.projectSource.getProjectList();
-                if (projectList.length > 0) {
-                    projectList.sort((n1, n2) => {
-                        if (n1.name.toLowerCase() > n2.name.toLowerCase()) {
-                            return 1;
-                        }
-
-                        if (n1.name.toLowerCase() < n2.name.toLowerCase()) {
-                            return -1;
-                        }
-
-                        return 0;
-                    });
-
-                    const projectsWithParent = addParentFolderToDuplicates(projectList);
-                    const showGitBranch = vscode.workspace.getConfiguration("projectManager").get<string>("git.showBranchName", "never");
-
-                    for (let index = 0; index < projectsWithParent.length; index++) {
-                        const dirinfo = projectsWithParent[ index ];
-
-                        let detail = dirinfo.parent;
-                        if (showGitBranch === "always" || showGitBranch === "onlyInSideBar") {
-                            const gitBranch = getGitBranch(dirinfo.path);
-                            if (gitBranch) {
-                                if (detail) {
-                                    // Has parent folder info (duplicates), combine with branch
-                                    detail = `${detail} | ${gitBranch}`;
-                                } else {
-                                    // No parent folder info, show just the branch
-                                    detail = gitBranch;
-                                }
-                            }
-                        }
-
-                        lll.push(new ProjectNode(dirinfo.name, vscode.TreeItemCollapsibleState.None,
-                            dirinfo.icon, {
-                                name: dirinfo.name,
-                                detail: detail,
-                                path: dirinfo.path
-                            }, {
-                                command: "_projectManager.open",
-                                title: "",
-                                arguments: [ dirinfo.path, dirinfo.name ],
-                            }));
-                    }
-                }
-
-                resolve(lll);
-            }
-        });
+        return nodes;
     }
 
     public async showTreeView(): Promise<void> {
 
         // The "auto-detected" views depends if some project have been detected
-        // this.projectSource.initializeCfg(this.projectSource.kind);
         if (!this.projectSource.isAlreadyLocated()) {
             await this.projectSource.locateProjects();
         }
