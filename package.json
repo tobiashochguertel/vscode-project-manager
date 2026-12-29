@@ -64,7 +64,8 @@
 				{
 					"id": "projectManagerFilter",
 					"name": "%projectManager.views.filter.name%",
-					"type": "webview"
+					"type": "webview",
+					"initialSize": 5
 				},
 				{
 					"id": "projectsExplorerFavorites",
