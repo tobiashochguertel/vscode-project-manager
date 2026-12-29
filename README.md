@@ -416,7 +416,7 @@ You can define your custom tags (via `projectManager.tags` setting), define mult
 
 Each detected projects view (**VSCode**, **Git**, **Mercurial**, **SVN** and **Any**) has a **Filter** button in the view title. It filters the projects by name, path or tags (case insensitive). While a filter is active, the button turns into a **Clear Filter** action, and submitting an empty filter text also clears it.
 
-There is also a **Find** button which opens the inline find input on top of the tree — the same widget reachable via `Ctrl+Alt+F` (`Cmd+Alt+F` on macOS). Tip: set `"list.defaultFindMode": "filter"` in your VS Code settings so it hides non-matching items instead of only highlighting them.
+There is also a **Find** button which toggles the inline find input on top of the tree — the same widget reachable via `Ctrl+Alt+F` (`Cmd+Alt+F` on macOS). Tip: set `"list.defaultFindMode": "filter"` in your VS Code settings so it hides non-matching items instead of only highlighting them.
 
 ## Extension API
 

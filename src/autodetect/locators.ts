@@ -53,11 +53,17 @@ export class Locators implements Disposable {
         commands.registerCommand("projectManager.findAnyProjects", () => this.findProjectsInView("projectsExplorerAny"));
     }
 
-    // Focuses the given view and opens the inline Find input on top of the tree
+    // Focuses the given view and toggles the inline Find input on top of the tree
     private async findProjectsInView(viewId: string) {
+        const wasOpen = this.openFindViews.delete(viewId);
         await commands.executeCommand(`${viewId}.focus`);
-        commands.executeCommand("list.find");
+        commands.executeCommand(wasOpen ? "list.closeFind" : "list.find");
+        if (!wasOpen) {
+            this.openFindViews.add(viewId);
+        }
     }
+
+    private openFindViews = new Set<string>();
 
     private async filterProjectsByType(projectType: string, projectProvider: AutodetectProvider) {
 
