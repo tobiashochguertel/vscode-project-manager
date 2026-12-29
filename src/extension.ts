@@ -12,6 +12,7 @@ import { ProjectStorage } from "./storage/storage";
 import { PathUtils } from "./utils/path";
 
 import { Providers } from "./sidebar/providers";
+import { FilterViewProvider } from "./sidebar/filterViewProvider";
 import { StorageProvider } from "./sidebar/storageProvider";
 
 import { showStatusBar, updateStatusBar } from "./statusbar/statusBar";
@@ -56,6 +57,9 @@ export async function activate(context: vscode.ExtensionContext) {
 
     const providerManager: Providers = new Providers(locators, projectStorage);
     locators.setProviderManager(providerManager);
+
+    context.subscriptions.push(vscode.window.registerWebviewViewProvider(
+        FilterViewProvider.viewType, new FilterViewProvider(locators)));
 
     registerRevealFileInOS();
     registerOpenSettings();

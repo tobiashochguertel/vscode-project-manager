@@ -4,6 +4,7 @@
     "projectManager.views.git.name": "Git",
     "projectManager.views.svn.name": "SVN",
     "projectManager.views.any.name": "Any",
+    "projectManager.views.filter.name": "Filter",
     "projectManager.views.mercurial.name": "Mercurial",
     "projectManager.views.vscode.name": "VSCode",
     "projectManager.views.helpAndFeedback.name": "Help and Feedback",
