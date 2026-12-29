@@ -10,7 +10,7 @@ import { sortProjects } from "../utils/sorter";
 import { CustomProjectLocator } from "./abstractLocator";
 import { VSCodeRepositoryDetector } from "./vscodeRepositoryDetector";
 import { GitRepositoryDetector } from "./gitRepositoryDetector";
-import { l10n, Disposable, commands, ProgressLocation } from "vscode";
+import { l10n, Disposable, commands, ProgressLocation, ExtensionContext } from "vscode";
 import { isRemotePath, isRemoteUri } from "../utils/remote";
 import { Uri, window, workspace } from "vscode";
 import { MercurialRepositoryDetector } from "./mercurialRepositoryDetector";
@@ -50,6 +50,27 @@ export class Locators implements Disposable {
 
     public setProviderManager(providerManager: Providers) {
         this.providerManager = providerManager;
+    }
+
+    // Clears the cached auto-detected projects once, when the extension version
+    // changes (e.g. after an update), so stale detection results are not reused
+    public clearCachesOnVersionChange(context: ExtensionContext) {
+
+        const lastVersionKey = "projectManager.lastVersion";
+        const currentVersion: string = context.extension.packageJSON.version;
+        const lastVersion: string = context.globalState.get<string>(lastVersionKey, "");
+
+        if (lastVersion === currentVersion) {
+            return;
+        }
+
+        this.vscLocator.clearCache();
+        this.gitLocator.clearCache();
+        this.mercurialLocator.clearCache();
+        this.svnLocator.clearCache();
+        this.anyLocator.clearCache();
+
+        context.globalState.update(lastVersionKey, currentVersion);
     }
 
     public getLocatorProjects(itemsSorted: any[], locator: CustomProjectLocator): Promise<any[]> {
