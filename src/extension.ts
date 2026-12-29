@@ -50,6 +50,7 @@ export async function activate(context: vscode.ExtensionContext) {
 
     // load the projects
     locators = new Locators();
+    locators.clearCachesOnVersionChange(context);
     const projectStorage: ProjectStorage = new ProjectStorage(getProjectFilePath());
     const api = new ProjectManagerApiImpl(projectStorage, locators);
 

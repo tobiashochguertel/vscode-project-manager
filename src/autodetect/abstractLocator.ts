@@ -359,4 +359,10 @@ export class CustomProjectLocator {
             fs.unlinkSync(cacheFile);
         }
     }
+
+    public clearCache() {
+        this.deleteCacheFile();
+        this.clearProjectList();
+        this.alreadyLocated = false;
+    }
 }
