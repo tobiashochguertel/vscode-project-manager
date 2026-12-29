@@ -77,13 +77,29 @@ export class Locators implements Disposable {
             return;
         }
 
+        this.applyFilterToProvider(projectType, projectProvider, filter);
+    }
+
+    private clearProjectsFilter(projectType: string, projectProvider: AutodetectProvider) {
+        this.applyFilterToProvider(projectType, projectProvider, "");
+    }
+
+    private applyFilterToProvider(projectType: string, projectProvider: AutodetectProvider, filter: string) {
         projectProvider.setFilter(filter);
         commands.executeCommand("setContext", "projectManager.filtered" + projectType, filter !== "");
     }
 
-    private clearProjectsFilter(projectType: string, projectProvider: AutodetectProvider) {
-        projectProvider.setFilter("");
-        commands.executeCommand("setContext", "projectManager.filtered" + projectType, false);
+    // Applies the same filter to every detected projects view (used by the Filter view input)
+    public setFilterOnAllProviders(filter: string) {
+        this.applyFilterToProvider("VSCode", this.providerManager.vscodeProvider, filter);
+        this.applyFilterToProvider("Git", this.providerManager.gitProvider, filter);
+        this.applyFilterToProvider("Mercurial", this.providerManager.mercurialProvider, filter);
+        this.applyFilterToProvider("SVN", this.providerManager.svnProvider, filter);
+        this.applyFilterToProvider("Any", this.providerManager.anyProvider, filter);
+    }
+
+    public getCommonFilter(): string {
+        return this.providerManager.vscodeProvider.getFilter();
     }
 
     public dispose() {

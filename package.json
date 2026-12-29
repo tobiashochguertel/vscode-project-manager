@@ -62,6 +62,11 @@
 		"views": {
 			"project-manager": [
 				{
+					"id": "projectManagerFilter",
+					"name": "%projectManager.views.filter.name%",
+					"type": "webview"
+				},
+				{
 					"id": "projectsExplorerFavorites",
 					"name": "%projectManager.views.favorites.name%"
 				},
