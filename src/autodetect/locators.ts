@@ -45,6 +45,18 @@ export class Locators implements Disposable {
         commands.registerCommand("projectManager.clearMercurialProjectsFilter", () => this.clearProjectsFilter("Mercurial", this.providerManager.mercurialProvider));
         commands.registerCommand("projectManager.clearSVNProjectsFilter", () => this.clearProjectsFilter("SVN", this.providerManager.svnProvider));
         commands.registerCommand("projectManager.clearAnyProjectsFilter", () => this.clearProjectsFilter("Any", this.providerManager.anyProvider));
+
+        commands.registerCommand("projectManager.findVSCodeProjects", () => this.findProjectsInView("projectsExplorerVSCode"));
+        commands.registerCommand("projectManager.findGitProjects", () => this.findProjectsInView("projectsExplorerGit"));
+        commands.registerCommand("projectManager.findMercurialProjects", () => this.findProjectsInView("projectsExplorerMercurial"));
+        commands.registerCommand("projectManager.findSVNProjects", () => this.findProjectsInView("projectsExplorerSVN"));
+        commands.registerCommand("projectManager.findAnyProjects", () => this.findProjectsInView("projectsExplorerAny"));
+    }
+
+    // Focuses the given view and opens the inline Find input on top of the tree
+    private async findProjectsInView(viewId: string) {
+        await commands.executeCommand(`${viewId}.focus`);
+        commands.executeCommand("list.find");
     }
 
     private async filterProjectsByType(projectType: string, projectProvider: AutodetectProvider) {

@@ -382,6 +382,31 @@
 				"command": "projectManager.clearAnyProjectsFilter",
 				"title": "%projectManager.commands.clearAnyProjectsFilter.title%",
 				"icon": "$(filter-filled)"
+			},
+			{
+				"command": "projectManager.findVSCodeProjects",
+				"title": "%projectManager.commands.findVSCodeProjects.title%",
+				"icon": "$(list-filter)"
+			},
+			{
+				"command": "projectManager.findGitProjects",
+				"title": "%projectManager.commands.findGitProjects.title%",
+				"icon": "$(list-filter)"
+			},
+			{
+				"command": "projectManager.findMercurialProjects",
+				"title": "%projectManager.commands.findMercurialProjects.title%",
+				"icon": "$(list-filter)"
+			},
+			{
+				"command": "projectManager.findSVNProjects",
+				"title": "%projectManager.commands.findSVNProjects.title%",
+				"icon": "$(list-filter)"
+			},
+			{
+				"command": "projectManager.findAnyProjects",
+				"title": "%projectManager.commands.findAnyProjects.title%",
+				"icon": "$(list-filter)"
 			}
 		],
 		"menus": {
@@ -689,6 +714,31 @@
 					"command": "projectManager.clearAnyProjectsFilter",
 					"when": "view == projectsExplorerAny && projectManager.filteredAny",
 					"group": "navigation@9"
+				},
+				{
+					"command": "projectManager.findVSCodeProjects",
+					"when": "view == projectsExplorerVSCode",
+					"group": "navigation@8"
+				},
+				{
+					"command": "projectManager.findGitProjects",
+					"when": "view == projectsExplorerGit",
+					"group": "navigation@8"
+				},
+				{
+					"command": "projectManager.findMercurialProjects",
+					"when": "view == projectsExplorerMercurial",
+					"group": "navigation@8"
+				},
+				{
+					"command": "projectManager.findSVNProjects",
+					"when": "view == projectsExplorerSVN",
+					"group": "navigation@8"
+				},
+				{
+					"command": "projectManager.findAnyProjects",
+					"when": "view == projectsExplorerAny",
+					"group": "navigation@8"
 				}
 			],
 			"view/item/context": [
