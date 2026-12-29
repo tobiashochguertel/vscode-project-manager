@@ -9,7 +9,7 @@ import { Locators } from "../autodetect/locators";
 
 export class FilterViewProvider implements vscode.WebviewViewProvider {
 
-    public static readonly viewType = "projectManagerFilter";
+    public static readonly viewType = "projectManagerFilterView";
 
     private view?: vscode.WebviewView;
 
