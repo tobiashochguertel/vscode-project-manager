@@ -295,6 +295,8 @@ If you intend to _share_ projects between  **Stable** and **Insider** installati
     "projectManager.cacheProjectsBetweenSessions": false
 ```
 
+> The cache is also cleared automatically once, whenever the extension version changes (e.g. after an update), so stale detection results from a previous version are never reused.
+
 * Display the Project Name in Status Bar (`true` by default)
 
 ```json 
