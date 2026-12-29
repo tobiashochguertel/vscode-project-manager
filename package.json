@@ -62,7 +62,7 @@
 		"views": {
 			"project-manager": [
 				{
-					"id": "projectManagerFilter",
+					"id": "projectManagerFilterView",
 					"name": "%projectManager.views.filter.name%",
 					"type": "webview",
 					"initialSize": 5
