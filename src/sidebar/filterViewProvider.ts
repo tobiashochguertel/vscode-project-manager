@@ -52,25 +52,42 @@ export class FilterViewProvider implements vscode.WebviewViewProvider {
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-${nonce}';">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <style>
-        body {
-            padding: 2px 6px;
+        html, body {
             margin: 0;
+            padding: 0;
+        }
+        body {
+            padding: 4px 8px;
+            box-sizing: border-box;
         }
         .filter-box {
             display: flex;
             align-items: center;
+            width: 100%;
+            height: 22px;
+            box-sizing: border-box;
             background: var(--vscode-input-background);
             color: var(--vscode-input-foreground);
-            border: 1px solid var(--vscode-input-border, transparent);
+            border: 1px solid var(--vscode-input-border, var(--vscode-contrastBorder, transparent));
             border-radius: 4px;
         }
         .filter-box:focus-within {
             border-color: var(--vscode-focusBorder);
+            outline: 1px solid var(--vscode-focusBorder);
+            outline-offset: -1px;
+        }
+        .filter-icon {
+            flex: none;
+            display: flex;
+            align-items: center;
+            padding: 0 4px 0 6px;
+            color: var(--vscode-input-placeholderForeground);
         }
         input {
             flex: 1;
             min-width: 0;
-            padding: 4px 6px;
+            height: 100%;
+            padding: 0 4px;
             border: none;
             outline: none;
             background: transparent;
@@ -83,23 +100,35 @@ export class FilterViewProvider implements vscode.WebviewViewProvider {
         }
         button {
             display: none;
+            flex: none;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 100%;
+            margin-right: 2px;
             border: none;
-            padding: 2px 6px;
+            border-radius: 3px;
             cursor: pointer;
             background: transparent;
             color: var(--vscode-icon-foreground);
-            font-size: var(--vscode-font-size);
+            font-size: 13px;
+            line-height: 1;
         }
         .filter-box.has-text button {
-            display: block;
+            display: flex;
         }
         button:hover {
-            color: var(--vscode-foreground);
+            background: var(--vscode-toolbar-hoverBackground);
         }
     </style>
 </head>
 <body>
     <div class="filter-box" id="filterBox">
+        <span class="filter-icon">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/>
+            </svg>
+        </span>
         <input id="filterInput" type="text" placeholder="${placeholder}" />
         <button id="clearButton" title="Clear">&#10005;</button>
     </div>
