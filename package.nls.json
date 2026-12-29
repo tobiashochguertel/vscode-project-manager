@@ -125,5 +125,9 @@
     "projectManager.configuration.hg.groupBy.description": "Groups the detected projects in the tree view by their tags or by their folder hierarchy",
     "projectManager.configuration.svn.groupBy.description": "Groups the detected projects in the tree view by their tags or by their folder hierarchy",
     "projectManager.configuration.vscode.groupBy.description": "Groups the detected projects in the tree view by their tags or by their folder hierarchy",
-    "projectManager.configuration.any.groupBy.description": "Groups the detected projects in the tree view by their tags or by their folder hierarchy"
+    "projectManager.configuration.any.groupBy.description": "Groups the detected projects in the tree view by their tags or by their folder hierarchy",
+    "projectManager.configuration.git.excludeBaseFoldersFromResults.description": "Exclude the base folders themselves from the auto-detected projects list",
+    "projectManager.configuration.hg.excludeBaseFoldersFromResults.description": "Exclude the base folders themselves from the auto-detected projects list",
+    "projectManager.configuration.svn.excludeBaseFoldersFromResults.description": "Exclude the base folders themselves from the auto-detected projects list",
+    "projectManager.configuration.vscode.excludeBaseFoldersFromResults.description": "Exclude the base folders themselves from the auto-detected projects list"
 }

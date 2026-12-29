@@ -281,7 +281,7 @@ If you intend to _share_ projects between  **Stable** and **Insider** installati
 ```json
     "projectManager.any.excludeBaseFoldersFromResults": true
 ```
-> When enabled, the **Any** base folders configured in `projectManager.any.baseFolders` are not returned as projects themselves, only their matching subfolders are.
+> When enabled, the base folders configured in `projectManager.<kind>.baseFolders` are not returned as projects themselves, only their matching subfolders are. Available for every kind (`git`, `hg`, `svn`, `vscode`, `any`) — useful when a base folder is also a project itself (e.g. contains `.vscode/`), since a detected base folder combined with `projectManager.ignoreProjectsWithinProjects` would hide all projects nested below it.
 
 * Should ignore projects found inside other projects? (`false` by default)
 
