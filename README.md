@@ -343,7 +343,7 @@ If you intend to _share_ projects between  **Stable** and **Insider** installati
 * Groups the auto-detected projects in the tree view (`"none"` by default)
 
   * `none`: Shows the detected projects as a flat list
-  * `folders`: Groups the detected projects by their folder hierarchy
+  * `folders`: Groups the detected projects by their folder hierarchy, mirroring the directory structure below each base folder
   * `tags`: Groups the detected projects by their tags, like the **Favorites** view
 
 ```json

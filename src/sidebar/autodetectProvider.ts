@@ -6,10 +6,11 @@
 import * as vscode from "vscode";
 import { CustomProjectLocator } from "../autodetect/abstractLocator";
 import { AutodetectedProjectInfo } from "../autodetect/autodetectedProjectInfo";
-import { ProjectNode, TagNode, NoTagNode } from "./nodes";
+import { FolderNode, ProjectNode, TagNode, NoTagNode } from "./nodes";
 import { Container } from "../core/container";
 import { addParentFolderToDuplicates } from "../utils/path";
 import { getGitBranch } from "../utils/git";
+import { buildFolderTree, FolderTreeNode } from "../utils/folderTree";
 import { NO_TAGS_DEFINED } from "./constants";
 import { StorageProvider } from "./storageProvider";
 
@@ -21,12 +22,12 @@ interface DetectedProjectDetail {
     tags: string[];
 }
 
-export class AutodetectProvider implements vscode.TreeDataProvider<ProjectNode | TagNode> {
+export class AutodetectProvider implements vscode.TreeDataProvider<ProjectNode | TagNode | FolderNode> {
 
-    public readonly onDidChangeTreeData: vscode.Event<ProjectNode | TagNode | void>;
+    public readonly onDidChangeTreeData: vscode.Event<ProjectNode | TagNode | FolderNode | void>;
 
     private projectSource: CustomProjectLocator;
-    private internalOnDidChangeTreeData: vscode.EventEmitter<ProjectNode | TagNode | void> = new vscode.EventEmitter<ProjectNode | TagNode | void>();
+    private internalOnDidChangeTreeData: vscode.EventEmitter<ProjectNode | TagNode | FolderNode | void> = new vscode.EventEmitter<ProjectNode | TagNode | FolderNode | void>();
 
     constructor(projectSource: CustomProjectLocator) {
         this.projectSource = projectSource;
@@ -37,17 +38,22 @@ export class AutodetectProvider implements vscode.TreeDataProvider<ProjectNode |
         this.internalOnDidChangeTreeData.fire();
     }
 
-    public getTreeItem(element: ProjectNode | TagNode): vscode.TreeItem {
+    public getTreeItem(element: ProjectNode | TagNode | FolderNode): vscode.TreeItem {
         return element;
     }
 
-    public getChildren(element?: ProjectNode | TagNode): Thenable<ProjectNode[] | TagNode[]> {
+    public getChildren(element?: ProjectNode | TagNode | FolderNode): Thenable<(ProjectNode | TagNode | FolderNode)[]> {
 
         return new Promise(resolve => {
 
             if (element instanceof TagNode) {
                 const tagId = (element.label as string) || (element.description as string);
                 resolve(this.getProjectNodesByTag(tagId === NO_TAGS_DEFINED ? "" : tagId));
+                return;
+            }
+
+            if (element instanceof FolderNode) {
+                resolve(this.getFolderChildren(element.item));
                 return;
             }
 
@@ -58,8 +64,18 @@ export class AutodetectProvider implements vscode.TreeDataProvider<ProjectNode |
 
             // ROOT
             const groupBy = vscode.workspace.getConfiguration("projectManager").get<string>(`${this.projectSource.kind}.groupBy`, "none");
+
             if (groupBy === "tags") {
                 resolve(this.getTagNodes());
+                return;
+            }
+
+            if (groupBy === "folders") {
+                const tree = buildFolderTree(this.projectSource.getProjectList(), this.projectSource.getBaseFolders());
+                resolve([
+                    ...tree.folders.map(folder => new FolderNode(folder, vscode.TreeItemCollapsibleState.Collapsed)),
+                    ...this.buildProjectNodes(this.getSortedProjectList(tree.projects))
+                ]);
                 return;
             }
 
@@ -67,7 +83,7 @@ export class AutodetectProvider implements vscode.TreeDataProvider<ProjectNode |
         });
     }
 
-    private getTagNodes(): TagNode[] {
+    private getTagNodes(): (ProjectNode | TagNode)[] {
 
         const projectList = this.getSortedProjectList();
 
@@ -104,13 +120,20 @@ export class AutodetectProvider implements vscode.TreeDataProvider<ProjectNode |
         return this.buildProjectNodes(projectList);
     }
 
+    private getFolderChildren(folder: FolderTreeNode): (ProjectNode | FolderNode)[] {
+        return [
+            ...folder.subfolders.map(subfolder => new FolderNode(subfolder, vscode.TreeItemCollapsibleState.Collapsed)),
+            ...this.buildProjectNodes(this.getSortedProjectList(folder.projects))
+        ];
+    }
+
     private getProjectNodes(): ProjectNode[] {
         return this.buildProjectNodes(this.getSortedProjectList());
     }
 
-    private getSortedProjectList(): DetectedProjectDetail[] {
+    private getSortedProjectList(projects?: AutodetectedProjectInfo[]): DetectedProjectDetail[] {
 
-        const projectList = this.projectSource.getProjectList().map(project => <DetectedProjectDetail>{
+        const projectList = (projects ?? this.projectSource.getProjectList()).map(project => <DetectedProjectDetail>{
             name: project.name,
             path: project.fullPath,
             icon: project.icon,

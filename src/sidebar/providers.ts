@@ -6,7 +6,7 @@
 import * as vscode from "vscode";
 import { Locators } from "../autodetect/locators";
 import { ProjectStorage } from "../storage/storage";
-import { ProjectNode, TagNode } from "./nodes";
+import { FolderNode, ProjectNode, TagNode } from "./nodes";
 import { AutodetectProvider } from "./autodetectProvider";
 import { StorageProvider } from "./storageProvider";
 import { Container } from "../core/container";
@@ -22,11 +22,11 @@ export class Providers {
     public anyProvider: AutodetectProvider;
 
     private storageTreeView: vscode.TreeView<ProjectNode | TagNode>;
-    private vscodeTreeView: vscode.TreeView<ProjectNode | TagNode>;
-    private gitTreeView: vscode.TreeView<ProjectNode | TagNode>;
-    private mercurialTreeView: vscode.TreeView<ProjectNode | TagNode>;
-    private svnTreeView: vscode.TreeView<ProjectNode | TagNode>;
-    private anyTreeView: vscode.TreeView<ProjectNode | TagNode>;
+    private vscodeTreeView: vscode.TreeView<ProjectNode | TagNode | FolderNode>;
+    private gitTreeView: vscode.TreeView<ProjectNode | TagNode | FolderNode>;
+    private mercurialTreeView: vscode.TreeView<ProjectNode | TagNode | FolderNode>;
+    private svnTreeView: vscode.TreeView<ProjectNode | TagNode | FolderNode>;
+    private anyTreeView: vscode.TreeView<ProjectNode | TagNode | FolderNode>;
 
     private locators: Locators;
     private projectStorage: ProjectStorage;
